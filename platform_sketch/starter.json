@@ -1,0 +1,37 @@
+{
+ "company": {"name": "Example", "tenant": "Northgate Demo", "date": ""},
+ "theme": {"primary": "#3454d1", "menu": "#ffffff", "menu_text": "#3c4353", "page": "#f6f7f9", "card": "#ffffff", "text": "#1b2130", "soft": "#667085", "line": "#e4e7ec", "radius": "8px", "font": "Inter, 'Segoe UI', system-ui, sans-serif", "menu_position": "side", "density": "normal"},
+ "evidence": [],
+ "seed": 7,
+ "collections": {
+  "items": {"label": "Items", "one": "Item", "count": 48, "names": ["Northgate intake", "Harbor sync", "Billing export", "Field scheduler", "Partner feed", "Archive mover", "Quote builder", "Returns desk", "Audit helper", "Signal router", "Supply tracker", "Welcome kit"],
+   "fields": [{"key": "name", "label": "Name", "type": "name"}, {"key": "type", "label": "Type", "type": "choice", "values": ["Application", "Account", "Device", "Service"], "weights": [4, 3, 2, 2]}, {"key": "status", "label": "Status", "type": "choice", "values": ["Active", "Needs review", "Inactive"], "weights": [7, 2, 1]}, {"key": "owner", "label": "Owner", "type": "person"}, {"key": "source", "label": "Source", "type": "ref", "to": "integrations"}, {"key": "seen", "label": "Last seen", "type": "date", "days": 30}],
+   "actions": [{"label": "Mark as reviewed", "when": {"status": "Needs review"}, "set": {"status": "Active"}, "log": "activity"}]},
+  "findings": {"label": "Findings", "one": "Finding", "count": 36, "names_repeat": true, "names": ["Owner has left", "Unused for 90 days", "Setting changed outside policy", "Missing required step", "More access than needed", "Out of date version"],
+   "fields": [{"key": "name", "label": "Finding", "type": "name"}, {"key": "severity", "label": "Severity", "type": "choice", "values": ["Critical", "High", "Medium", "Low"], "weights": [1, 3, 5, 4]}, {"key": "status", "label": "Status", "type": "choice", "values": ["Open", "In progress", "Resolved"], "weights": [5, 2, 3]}, {"key": "item", "label": "Item", "type": "ref", "to": "items"}, {"key": "owner", "label": "Assigned to", "type": "person"}, {"key": "found", "label": "Found", "type": "date", "days": 55}],
+   "actions": [{"label": "Resolve", "when": {"status": ["Open", "In progress"]}, "set": {"status": "Resolved"}, "log": "activity", "done": "Finding resolved"}, {"label": "Start work", "when": {"status": "Open"}, "set": {"status": "In progress"}, "log": "activity"}]},
+  "policies": {"label": "Policies", "one": "Policy", "count": 9, "names": ["Every item has an owner", "Review unused items", "Approve new sources", "Limit admin access", "Keep versions current", "Alert on critical findings", "Quarterly review", "Log every change", "Require a second approver"],
+   "fields": [{"key": "name", "label": "Policy", "type": "name"}, {"key": "status", "label": "Status", "type": "choice", "values": ["On", "Paused"], "weights": [4, 1]}, {"key": "scope", "label": "Applies to", "type": "choice", "values": ["Everything", "Applications", "Accounts"]}, {"key": "changed", "label": "Last changed", "type": "date", "days": 120}],
+   "actions": [{"label": "Pause", "when": {"status": "On"}, "set": {"status": "Paused"}, "log": "activity"}, {"label": "Turn on", "when": {"status": "Paused"}, "set": {"status": "On"}, "log": "activity"}]},
+  "integrations": {"label": "Integrations", "one": "Integration", "count": 8, "names": ["Directory", "Cloud account", "Ticketing", "Team chat", "Code host", "Data warehouse", "Email", "Identity provider"],
+   "fields": [{"key": "name", "label": "Name", "type": "name"}, {"key": "status", "label": "Status", "type": "choice", "values": ["Connected", "Needs attention", "Available"], "weights": [5, 1, 2]}, {"key": "sync", "label": "Last sync", "type": "date", "days": 2}],
+   "actions": [{"label": "Connect", "when": {"status": ["Available", "Needs attention"]}, "set": {"status": "Connected"}, "log": "activity"}]},
+  "activity": {"label": "Activity", "one": "Event", "count": 40, "names_repeat": true, "names": ["Policy changed", "Finding resolved", "Item added", "User invited", "Report exported", "Integration synced"],
+   "fields": [{"key": "name", "label": "Event", "type": "name"}, {"key": "who", "label": "Who", "type": "person"}, {"key": "when", "label": "When", "type": "date", "days": 14}]}
+ },
+ "nav": [{"group": "", "items": ["home", "items", "findings", "policies"]}, {"group": "Workspace", "items": ["integrations", "activity", "settings"]}],
+ "screens": [
+  {"id": "home", "title": "Overview", "about": "What needs attention today.", "blocks": [
+   {"type": "tiles", "items": [{"label": "Items", "collection": "items", "open": "items"}, {"label": "Open findings", "collection": "findings", "where": {"status": "Open"}, "open": "findings"}, {"label": "Critical and open", "collection": "findings", "where": {"severity": "Critical", "status": "Open"}, "open": "findings"}, {"label": "Policies on", "collection": "policies", "where": {"status": "On"}, "open": "policies"}]},
+   {"type": "donut", "title": "Open findings by severity", "collection": "findings", "where": {"status": "Open"}, "by": "severity", "width": "half"},
+   {"type": "trend", "title": "Findings per week", "collection": "findings", "width": "half"},
+   {"type": "list", "title": "Newest critical and high", "collection": "findings", "where": {"severity": ["Critical", "High"], "status": "Open"}, "show": ["item", "found"], "width": "half"},
+   {"type": "bars", "title": "Items by type", "collection": "items", "by": "type", "width": "half"}]},
+  {"id": "items", "title": "Inventory", "blocks": [{"type": "table", "title": "All items", "collection": "items"}]},
+  {"id": "findings", "title": "Findings", "blocks": [{"type": "table", "title": "All findings", "collection": "findings"}]},
+  {"id": "policies", "title": "Policies", "blocks": [{"type": "table", "title": "All policies", "collection": "policies"}]},
+  {"id": "integrations", "title": "Integrations", "blocks": [{"type": "cards", "title": "Sources", "collection": "integrations", "show": ["sync"]}]},
+  {"id": "activity", "title": "Activity", "blocks": [{"type": "table", "title": "Everything that happened", "collection": "activity"}]},
+  {"id": "settings", "title": "Settings", "blocks": [{"type": "settings", "title": "Workspace", "items": [{"label": "Weekly summary email", "help": "Sent every Monday to admins.", "on": true}, {"label": "Require a reason when resolving", "on": false}, {"label": "Let members invite others", "on": true}]}]}
+ ]
+}

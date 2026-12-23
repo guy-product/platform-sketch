@@ -1,0 +1,780 @@
+{
+ "company": {
+  "name": "Fernhollow",
+  "tenant": "Millbrook Deliveries",
+  "date": "2026-01-15"
+ },
+ "theme": {
+  "primary": {
+   "value": "#d9622b",
+   "evidence": [
+    "look"
+   ]
+  },
+  "menu": {
+   "value": "#1f3b2f",
+   "evidence": [
+    "look"
+   ]
+  },
+  "menu_on": {
+   "value": "#35594a",
+   "evidence": [
+    "look"
+   ]
+  },
+  "menu_text": {
+   "value": "#e8efe9",
+   "evidence": [
+    "look"
+   ]
+  },
+  "page": {
+   "value": "#f6f4ee",
+   "evidence": [
+    "look"
+   ]
+  },
+  "card": {
+   "value": "#ffffff",
+   "evidence": [
+    "look"
+   ]
+  },
+  "text": {
+   "value": "#20291f",
+   "evidence": [
+    "look"
+   ]
+  },
+  "soft": {
+   "value": "#6d7466",
+   "evidence": [
+    "look"
+   ]
+  },
+  "line": {
+   "value": "#e2ddd0",
+   "evidence": [
+    "look"
+   ]
+  },
+  "radius": {
+   "value": "8px",
+   "evidence": [
+    "look"
+   ]
+  },
+  "font": "'Segoe UI', system-ui, sans-serif",
+  "menu_position": {
+   "value": "side",
+   "evidence": [
+    "look"
+   ]
+  },
+  "density": "normal"
+ },
+ "evidence": [
+  {
+   "id": "look",
+   "file": "images/today-board.png",
+   "url": "https://fernhollow.example/product",
+   "note": "colors and corners"
+  },
+  {
+   "id": "menu",
+   "file": "images/today-board.png",
+   "url": "https://fernhollow.example/product",
+   "note": "left menu"
+  },
+  {
+   "id": "tiles",
+   "file": "images/today-board.png",
+   "url": "https://fernhollow.example/product",
+   "note": "four tiles"
+  },
+  {
+   "id": "board",
+   "file": "images/today-board.png",
+   "url": "https://fernhollow.example/product",
+   "note": "repair board"
+  },
+  {
+   "id": "check",
+   "url": "https://fernhollow.example/product",
+   "quote": "Drivers do a two minute daily check on their phone"
+  },
+  {
+   "id": "auto",
+   "url": "https://fernhollow.example/product",
+   "quote": "A failed check opens a repair by itself"
+  },
+  {
+   "id": "parts",
+   "url": "https://fernhollow.example/product",
+   "quote": "The parts shelf warns you before something runs out"
+  },
+  {
+   "id": "conn",
+   "url": "https://fernhollow.example/integrations",
+   "quote": "Connect your fuel cards, trackers and accounting"
+  },
+  {
+   "id": "miles",
+   "url": "https://fernhollow.example/integrations",
+   "quote": "Mileage arrives from your vehicle trackers every hour"
+  }
+ ],
+ "collections": {
+  "vehicles": {
+   "label": "Vehicles",
+   "one": "Vehicle",
+   "count": 64,
+   "names": [
+    "Van 1",
+    "Van 2",
+    "Van 3",
+    "Van 4",
+    "Van 5",
+    "Van 6",
+    "Van 7",
+    "Van 8",
+    "Van 9",
+    "Van 10",
+    "Van 11",
+    "Van 12",
+    "Van 13",
+    "Van 14",
+    "Van 15",
+    "Van 16",
+    "Van 17",
+    "Van 18",
+    "Van 19",
+    "Van 20",
+    "Van 21",
+    "Van 22",
+    "Van 23",
+    "Van 24",
+    "Van 25",
+    "Van 26",
+    "Van 27",
+    "Van 28",
+    "Van 29",
+    "Van 30",
+    "Van 31",
+    "Van 32",
+    "Van 33",
+    "Van 34",
+    "Van 35",
+    "Van 36",
+    "Van 37",
+    "Van 38",
+    "Van 39",
+    "Van 40",
+    "Van 41",
+    "Van 42",
+    "Van 43",
+    "Van 44",
+    "Truck 1",
+    "Truck 2",
+    "Truck 3",
+    "Truck 4",
+    "Truck 5",
+    "Truck 6",
+    "Truck 7",
+    "Truck 8",
+    "Truck 9",
+    "Truck 10",
+    "Truck 11",
+    "Truck 12",
+    "Truck 13",
+    "Truck 14",
+    "Truck 15",
+    "Truck 16",
+    "Truck 17",
+    "Truck 18",
+    "Truck 19",
+    "Truck 20"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Vehicle",
+     "type": "name",
+     "evidence": [
+      "board"
+     ]
+    },
+    {
+     "key": "state",
+     "label": "State",
+     "type": "choice",
+     "values": [
+      "On the road",
+      "Off the road"
+     ],
+     "evidence": [
+      "tiles"
+     ],
+     "weights": [
+      7,
+      1
+     ]
+    },
+    {
+     "key": "driver",
+     "label": "Driver",
+     "type": "person",
+     "evidence": []
+    },
+    {
+     "key": "miles",
+     "label": "Mileage",
+     "type": "number",
+     "evidence": [
+      "miles"
+     ],
+     "min": 4000,
+     "max": 140000,
+     "unit": "mi"
+    },
+    {
+     "key": "service",
+     "label": "Last service",
+     "type": "date",
+     "evidence": [],
+     "days": 180
+    }
+   ]
+  },
+  "repairs": {
+   "label": "Repairs",
+   "one": "Repair",
+   "count": 44,
+   "names_repeat": true,
+   "names": [
+    "Brake pads",
+    "Alternator",
+    "Gearbox",
+    "Radiator",
+    "Tyres",
+    "Battery",
+    "Wing mirror",
+    "Exhaust"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Repair",
+     "type": "name",
+     "evidence": [
+      "board"
+     ]
+    },
+    {
+     "key": "stage",
+     "label": "Stage",
+     "type": "choice",
+     "values": [
+      "Waiting for parts",
+      "In the workshop",
+      "Ready to collect",
+      "Done"
+     ],
+     "evidence": [
+      "board"
+     ],
+     "weights": [
+      3,
+      4,
+      2,
+      6
+     ]
+    },
+    {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "ref",
+     "evidence": [
+      "board"
+     ],
+     "to": "vehicles"
+    },
+    {
+     "key": "mechanic",
+     "label": "Mechanic",
+     "type": "person",
+     "evidence": []
+    },
+    {
+     "key": "opened",
+     "label": "Opened",
+     "type": "date",
+     "evidence": [],
+     "days": 50
+    }
+   ],
+   "actions": [
+    {
+     "label": "Start in workshop",
+     "when": {
+      "stage": "Waiting for parts"
+     },
+     "set": {
+      "stage": "In the workshop"
+     },
+     "log": "log"
+    },
+    {
+     "label": "Mark as ready",
+     "when": {
+      "stage": "In the workshop"
+     },
+     "set": {
+      "stage": "Ready to collect"
+     },
+     "log": "log",
+     "done": "Ready to collect. The driver has been told.",
+     "evidence": [
+      "board"
+     ]
+    },
+    {
+     "label": "Vehicle collected",
+     "when": {
+      "stage": "Ready to collect"
+     },
+     "set": {
+      "stage": "Done"
+     },
+     "log": "log"
+    }
+   ]
+  },
+  "checks": {
+   "label": "Checks",
+   "one": "Check",
+   "count": 60,
+   "names_repeat": true,
+   "names": [
+    "Daily check",
+    "Weekly check",
+    "Yearly inspection"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Check",
+     "type": "name",
+     "evidence": [
+      "check"
+     ]
+    },
+    {
+     "key": "result",
+     "label": "Result",
+     "type": "choice",
+     "values": [
+      "Passed",
+      "Failed",
+      "Overdue"
+     ],
+     "evidence": [
+      "auto"
+     ],
+     "weights": [
+      8,
+      2,
+      1
+     ]
+    },
+    {
+     "key": "vehicle",
+     "label": "Vehicle",
+     "type": "ref",
+     "evidence": [],
+     "to": "vehicles"
+    },
+    {
+     "key": "driver",
+     "label": "Driver",
+     "type": "person",
+     "evidence": [
+      "check"
+     ]
+    },
+    {
+     "key": "day",
+     "label": "Day",
+     "type": "date",
+     "evidence": [],
+     "days": 21
+    }
+   ]
+  },
+  "parts": {
+   "label": "Parts",
+   "one": "Part",
+   "count": 12,
+   "names": [
+    "Brake pads",
+    "Oil filter",
+    "Wiper blades",
+    "Headlamp bulb",
+    "Battery 70Ah",
+    "Air filter",
+    "Alternator belt",
+    "Timing belt",
+    "Tyre 215/65",
+    "Wing mirror",
+    "Coolant",
+    "Exhaust clamp"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Part",
+     "type": "name",
+     "evidence": []
+    },
+    {
+     "key": "level",
+     "label": "Stock",
+     "type": "choice",
+     "values": [
+      "In stock",
+      "Low",
+      "Out"
+     ],
+     "evidence": [
+      "parts"
+     ],
+     "weights": [
+      7,
+      3,
+      1
+     ]
+    },
+    {
+     "key": "left",
+     "label": "Left",
+     "type": "number",
+     "evidence": [],
+     "min": 0,
+     "max": 40
+    }
+   ]
+  },
+  "links": {
+   "label": "Integrations",
+   "one": "Integration",
+   "count": 3,
+   "names": [
+    "Fuel cards",
+    "Vehicle trackers",
+    "Accounting"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Name",
+     "type": "name",
+     "evidence": [
+      "conn"
+     ]
+    },
+    {
+     "key": "state",
+     "label": "State",
+     "type": "choice",
+     "values": [
+      "Connected",
+      "Available"
+     ],
+     "evidence": [],
+     "weights": [
+      2,
+      1
+     ]
+    },
+    {
+     "key": "sync",
+     "label": "Last sync",
+     "type": "date",
+     "evidence": [
+      "miles"
+     ],
+     "days": 1
+    }
+   ]
+  },
+  "log": {
+   "label": "Events",
+   "one": "Event",
+   "count": 18,
+   "names_repeat": true,
+   "names": [
+    "Repair opened",
+    "Check failed",
+    "Part ordered",
+    "Vehicle collected"
+   ],
+   "fields": [
+    {
+     "key": "name",
+     "label": "Event",
+     "type": "name",
+     "evidence": []
+    },
+    {
+     "key": "who",
+     "label": "Who",
+     "type": "person",
+     "evidence": []
+    },
+    {
+     "key": "at",
+     "label": "When",
+     "type": "date",
+     "evidence": [],
+     "days": 9
+    }
+   ]
+  }
+ },
+ "nav": [
+  {
+   "group": "",
+   "items": [
+    "today",
+    "vehicles",
+    "repairs",
+    "checks",
+    "parts",
+    "reports"
+   ]
+  },
+  {
+   "group": "Workspace",
+   "items": [
+    "links",
+    "log"
+   ]
+  }
+ ],
+ "screens": [
+  {
+   "id": "today",
+   "title": "Today",
+   "evidence": [
+    "tiles",
+    "board"
+   ],
+   "menu_evidence": [
+    "menu"
+   ],
+   "button": {
+    "label": "Book a repair",
+    "collection": "repairs",
+    "evidence": [
+     "tiles"
+    ]
+   },
+   "blocks": [
+    {
+     "type": "tiles",
+     "evidence": [
+      "tiles"
+     ],
+     "items": [
+      {
+       "label": "Vehicles",
+       "collection": "vehicles",
+       "open": "vehicles"
+      },
+      {
+       "label": "Off the road",
+       "collection": "vehicles",
+       "where": {
+        "state": "Off the road"
+       },
+       "open": "vehicles"
+      },
+      {
+       "label": "Open repairs",
+       "collection": "repairs",
+       "where": {
+        "stage": [
+         "Waiting for parts",
+         "In the workshop",
+         "Ready to collect"
+        ]
+       },
+       "open": "repairs"
+      },
+      {
+       "label": "Checks overdue",
+       "collection": "checks",
+       "where": {
+        "result": "Overdue"
+       },
+       "open": "checks"
+      }
+     ]
+    },
+    {
+     "type": "board",
+     "title": "Repair board",
+     "evidence": [
+      "board"
+     ],
+     "collection": "repairs",
+     "by": "stage",
+     "where": {
+      "stage": [
+       "Waiting for parts",
+       "In the workshop",
+       "Ready to collect"
+      ]
+     },
+     "show": [
+      "vehicle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vehicles",
+   "title": "Vehicles",
+   "menu_evidence": [
+    "menu"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "All vehicles",
+     "collection": "vehicles"
+    }
+   ]
+  },
+  {
+   "id": "repairs",
+   "title": "Repairs",
+   "menu_evidence": [
+    "menu"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "All repairs",
+     "collection": "repairs"
+    }
+   ]
+  },
+  {
+   "id": "checks",
+   "title": "Checks",
+   "about": "A failed check opens a repair by itself.",
+   "menu_evidence": [
+    "menu"
+   ],
+   "evidence": [
+    "check",
+    "auto"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Driver checks",
+     "collection": "checks",
+     "evidence": [
+      "check"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parts",
+   "title": "Parts",
+   "menu_evidence": [
+    "menu"
+   ],
+   "evidence": [
+    "parts"
+   ],
+   "blocks": [
+    {
+     "type": "table",
+     "title": "Parts shelf",
+     "collection": "parts",
+     "evidence": [
+      "parts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reports",
+   "title": "Reports",
+   "menu_evidence": [
+    "menu"
+   ],
+   "blocks": [
+    {
+     "type": "trend",
+     "title": "Repairs opened per week",
+     "collection": "repairs",
+     "width": "half"
+    },
+    {
+     "type": "donut",
+     "title": "Check results",
+     "collection": "checks",
+     "by": "result",
+     "width": "half"
+    },
+    {
+     "type": "bars",
+     "title": "Repairs by stage",
+     "collection": "repairs",
+     "by": "stage"
+    }
+   ]
+  },
+  {
+   "id": "links",
+   "title": "Integrations",
+   "evidence": [
+    "conn"
+   ],
+   "blocks": [
+    {
+     "type": "cards",
+     "title": "Connected services",
+     "collection": "links",
+     "show": [
+      "sync"
+     ],
+     "evidence": [
+      "conn"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "log",
+   "title": "Activity",
+   "blocks": [
+    {
+     "type": "timeline",
+     "title": "Latest events",
+     "collection": "log",
+     "show": [
+      "who",
+      "at"
+     ]
+    }
+   ]
+  }
+ ]
+}

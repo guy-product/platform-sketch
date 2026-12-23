@@ -1,0 +1,12 @@
+[
+ {
+  "url": "https://fernhollow.example/product",
+  "title": "Product",
+  "file": "pages/product.txt"
+ },
+ {
+  "url": "https://fernhollow.example/integrations",
+  "title": "Integrations",
+  "file": "pages/integrations.txt"
+ }
+]

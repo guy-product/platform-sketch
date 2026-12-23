@@ -1,0 +1,7 @@
+{
+  "name": "platform-sketch",
+  "version": "0.1.0",
+  "description": "Turn a company's public pictures, pages and videos into a clickable example of its platform, with every part tagged seen, described or guessed.",
+  "author": {"name": "guy-product"},
+  "license": "MIT"
+}

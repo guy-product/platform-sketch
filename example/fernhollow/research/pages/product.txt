@@ -1,0 +1,8 @@
+https://fernhollow.example/product
+Product
+
+Keep every vehicle on the road
+Fernhollow plans repairs, checks and parts for fleets of 20 to 500 vehicles.
+Drivers do a two minute daily check on their phone. A failed check opens a repair by itself.
+Mechanics see what is waiting for parts, in the workshop and ready to collect.
+The parts shelf warns you before something runs out.

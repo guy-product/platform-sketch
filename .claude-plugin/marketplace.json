@@ -1,0 +1,6 @@
+{
+  "name": "platform-sketch",
+  "description": "A clickable example of a company's platform, built from its public pictures, pages and videos.",
+  "owner": {"name": "guy-product"},
+  "plugins": [{"name": "platform-sketch", "source": "./", "description": "A clickable example of a company's platform, built from its public pictures, pages and videos."}]
+}
