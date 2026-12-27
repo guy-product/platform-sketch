@@ -20,6 +20,8 @@ def check(root):
     except ImportError:
         raise SystemExit("Playwright is not installed: python3 -m pip install playwright")
     root = Path(root).resolve()
+    if not (root / "example" / "index.html").exists():
+        raise SystemExit(f"no example in {root}: run build first")
     page_url = (root / "example" / "index.html").as_uri()
     (root / "check").mkdir(exist_ok=True)
     bad, notes, outside, errors = [], [], [], []

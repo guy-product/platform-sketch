@@ -1,4 +1,6 @@
 import sys
+import contextlib
+import io
 import tempfile
 import unittest
 from pathlib import Path
@@ -55,8 +57,27 @@ class ResearchTest(unittest.TestCase):
             r = research("fernhollow.example", t, browser=False, max_videos=0, reader=FakeReader(ReadingList("fernhollow.example"), {HOME: ("text/html", "<p>Parked</p>")}))
             self.assertIn("almost nothing", r["warning"])
 
+    def test_a_site_that_cannot_be_read_says_why(self):
+        with tempfile.TemporaryDirectory() as t:
+            r = research("fernhollow.example", t, browser=False, max_videos=0, reader=FakeReader(ReadingList("fernhollow.example"), {HOME: TimeoutError("timed out")}))
+            self.assertIn("could not be read: TimeoutError: timed out", r["warning"])
+            down = {HOME: TimeoutError("timed out"), "https://fernhollow.example/robots.txt": TimeoutError("timed out")}
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                r = research("fernhollow.example", t + "/down", browser=False, max_videos=0, reader=FakeReader(ReadingList("fernhollow.example"), down))
+            self.assertIn("could not be read: TimeoutError: timed out", r["warning"])
+            self.assertIn("WARNING: fernhollow.example could not be read", said.getvalue())
+
 
 class ScreenshotTest(unittest.TestCase):
+    def test_what_a_page_loads_from_its_own_hosts_asks_robots(self):
+        from platform_sketch.shots import may_load
+        r = FakeReader(ReadingList("fernhollow.example"), {HOME + "robots.txt": ("text/plain", "User-agent: *\nDisallow: /private/")})
+        for url, navigation, want in ((HOME + "private/data.json", False, False), (HOME + "site.css", False, True), (HOME + "private/", True, False),
+                                      (HOME, True, True), ("https://fonts.example.org/private/a.woff", False, True), ("data:image/png;base64,x", False, True)):
+            self.assertEqual(may_load(r, url, navigation), want, url)
+        self.assertEqual(r.asked, [HOME + "robots.txt"])  # once, and no outside host
+
     def test_cookie_box_and_its_sheet_go_the_page_stays(self):
         try:
             from playwright.sync_api import sync_playwright
@@ -65,6 +86,8 @@ class ScreenshotTest(unittest.TestCase):
         from platform_sketch.shots import NO_BANNERS, launch
         with sync_playwright() as p:
             b = launch(p)
+            if not b:
+                self.skipTest("no browser found")
             page = b.new_page()
             page.set_content("""<body style="overflow:hidden"><div id="top" style="position:fixed;top:0">Product menu</div><p id="text">We bake cookies</p>
                 <div id="sheet" style="position:fixed;inset:0;z-index:9;background:#0008"></div><div id="box" style="position:fixed;top:90px;z-index:10;display:block!important">We use cookies</div></body>""")

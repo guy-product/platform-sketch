@@ -22,6 +22,8 @@ class FakeReader(Reader):
             if not allowed(got):
                 raise urllib.error.HTTPError(got, 451, "off the reading list", {}, None)
             return self._open(got, allowed, timeout)
+        if isinstance(got, Exception):
+            raise got
         if got is None or isinstance(got, int):
             raise urllib.error.HTTPError(url, got or 404, "no", {}, None)
         return 200, url, {"Content-Type": got[0]}, got[1] if isinstance(got[1], bytes) else got[1].encode()
@@ -69,6 +71,14 @@ class ReaderTest(unittest.TestCase):
         for code, allowed in ((403, True), (404, True), (500, False)):
             r = FakeReader(ReadingList("fernhollow.example"), {"https://fernhollow.example/robots.txt": code, "https://fernhollow.example/b": ("text/html", "x")})
             self.assertEqual(bool(r.get("https://fernhollow.example/b")), allowed, code)
+
+    def test_robots_not_reachable_reads_nothing_and_the_reason_is_kept(self):
+        for err in (TimeoutError("timed out"), urllib.error.URLError("no route")):
+            r = FakeReader(ReadingList("fernhollow.example"), {"https://fernhollow.example/robots.txt": err, "https://fernhollow.example/b": ("text/html", "x")})
+            self.assertIsNone(r.get("https://fernhollow.example/b"))
+            r = FakeReader(ReadingList("fernhollow.example"), {"https://fernhollow.example/b": err})
+            self.assertIsNone(r.get("https://fernhollow.example/b"))
+            self.assertIn(str(getattr(err, "reason", err)), r.log[-1]["status"])
 
     def test_blocked_host_is_left_alone(self):
         r = FakeReader(ReadingList("fernhollow.example"), {"https://fernhollow.example/a": 429, "https://fernhollow.example/b": ("text/html", "x")})

@@ -1,4 +1,4 @@
-"""The reading list and the one way this tool reads the web: anonymous GETs, paced, within robots.txt.
+"""The reading list and how this tool reads the web: paced GETs, within robots.txt.
 
 A page is read only when its host is on the reading list: the company's site, its content hosts
 (docs, help, blog, careers and the like), a docs service page that carries the company's name,
@@ -116,8 +116,9 @@ class Reader:
                 except urllib.error.HTTPError as e:
                     # RFC 9309: no readable file (4xx) means no rules; a server error means stay out
                     rp.parse(["User-agent: *", "Disallow: /"] if e.code >= 500 else [])
-                except Exception:
-                    rp.parse([])
+                except Exception as e:
+                    rp.parse(["User-agent: *", "Disallow: /"])  # not reachable: stay out, as for a server error
+                    rp.unreached = f"{type(e).__name__}: {str(getattr(e, 'reason', e))[:120]}"
                 self.robots[origin] = rp
         return self.robots[origin].can_fetch(UA, url)
 
@@ -135,7 +136,8 @@ class Reader:
         elif host in self.stopped:
             why = f"host answered {self.stopped[host]}"
         elif not self.allowed_by_robots(url):
-            why = "robots.txt"
+            p = urllib.parse.urlparse(url)
+            why = getattr(self.robots[f"{p.scheme}://{p.netloc}"], "unreached", "") or "robots.txt"
         if why:
             self.log.append({"url": url, "status": why})
             return None
@@ -149,7 +151,7 @@ class Reader:
             self.log.append({"url": url, "status": "redirect off the reading list or against robots.txt" if e.code == 451 else e.code})
             return None
         except Exception as e:
-            self.log.append({"url": url, "status": type(e).__name__})
+            self.log.append({"url": url, "status": f"{type(e).__name__}: {str(getattr(e, 'reason', e))[:120]}"})
             return None
         self._refused[host] = 0
         self.log.append({"url": url, "status": r[0]})

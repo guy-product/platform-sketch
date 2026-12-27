@@ -2,6 +2,8 @@
 import json
 import re
 
+from .net import host_of, within
+
 STYLE = """() => {
   const pick = (sel, props) => { const e = [...document.querySelectorAll(sel)].find(x => x.offsetWidth > 20 && x.offsetHeight > 10);
     if (!e) return null; const s = getComputedStyle(e); return Object.fromEntries(props.map(p => [p, s[p]])) };
@@ -37,6 +39,16 @@ def launch(p):
     return None
 
 
+def may_load(reader, url, navigation):
+    """What the browser may fetch: pages on the reading list, and what they load. Anything on the company's own hosts also asks robots.txt."""
+    if url.startswith(("data:", "blob:")):
+        return True
+    if navigation:
+        return reader.list.page(url) and reader.allowed_by_robots(url)
+    own = reader.list.own(url) or within(host_of(url), reader.list.base)
+    return reader.list.media(url) and (not own or reader.allowed_by_robots(url))
+
+
 def site(reader, urls, folder):
     try:
         from playwright.sync_api import sync_playwright
@@ -48,9 +60,7 @@ def site(reader, urls, folder):
         if not b:
             return "skipped: no browser found"
         ctx = b.new_context(viewport={"width": 1440, "height": 900}, service_workers="block")
-        ctx.route("**/*", lambda route: route.continue_() if (
-            (lambda u: reader.list.page(u) and reader.allowed_by_robots(u)) if route.request.is_navigation_request() else reader.list.media)(route.request.url)
-            or route.request.url.startswith(("data:", "blob:")) else route.abort())
+        ctx.route("**/*", lambda route: route.continue_() if may_load(reader, route.request.url, route.request.is_navigation_request()) else route.abort())
         for i, u in enumerate(urls):
             page = ctx.new_page()
             try:

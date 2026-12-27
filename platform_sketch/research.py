@@ -209,8 +209,12 @@ def research(domain, out, name=None, extra=(), max_pages=120, max_images=1000, m
               "pages_read": len(pages), "pages_left_unread": left, "pictures": tally, "page_screenshots": shot,
               "videos": len(vids["kept"]), "videos_note": vids.get("note", ""), "video_problems": [v["url"] + ": " + v["problem"] for v in vids["kept"] if v.get("problem")],
               "not_read": [x for x in reader.log if x["status"] != 200]}
-    if sum(len(p.text.split()) for p in pages) < 150 and not tally.get("kept"):
+    if not pages:
+        why = next((str(x["status"]) for x in reader.log if x["status"] != 200), "no answer")
+        report["warning"] = f"{domain} could not be read: {why}. Check the address and the connection."
+    elif sum(len(p.text.split()) for p in pages) < 150 and not tally.get("kept"):
         report["warning"] = f"{domain} has almost nothing on it. Check that this is the company's own address: the same name often exists with another ending."
+    if report.get("warning"):
         print("WARNING: " + report["warning"], flush=True)
     (r / "report.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     return report

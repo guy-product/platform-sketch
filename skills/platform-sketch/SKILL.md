@@ -7,7 +7,7 @@ description: Build a clickable example of a company's platform from its public p
 
 One company in, one clickable example out: their look, their screens, made-up data.
 
-`<repo>` is the folder two levels above this file. Run every command from there. On Windows, use `py -3` for `python3`. `DIR` is the company's folder, `sketches/<domain>` unless the user names one.
+`<repo>` is the folder two levels above this file. Run every command from there. On Windows, use `py -3` for `python3`. `DIR` is the company's folder, given as a full path: `sketches/<domain>` in the folder the user is working in, unless the user names one. Keep it out of `<repo>`: an update of the plugin replaces that folder.
 
 ## 1. Collect
 
@@ -20,7 +20,7 @@ Run the first in the background: videos can take several minutes. Then search th
 
 `--page <url>` for a page (that page alone, not the rest of its site), `--video <YouTube id>` for a video you know is about this company. A rerun repeats the whole read, so pass every page and video in one go. When `pages_left_unread` in `research/report.json` is high, raise `--max-pages` (120 unless set).
 
-Read `research/report.json`. A `warning` there means the address is probably wrong: find the right one and start again in a new DIR. Tell the user what could not be read.
+Read `research/report.json`. A `warning` there says the address held almost nothing or could not be read. Almost nothing: find the right address and start again in a new DIR. Could not be read: tell the user the reason it gives. Tell the user what could not be read.
 
 ## 2. Go over everything
 
@@ -54,7 +54,7 @@ With crops there, `suggested` in `research/design.json` comes from them alone. C
 | `accent` | charts, switches, links. The same as `primary` when left out |
 | `chart_colors` | a list, when charts use several colors |
 | `menu`, `menu_on` (the selected item), `menu_text`, `page`, `card`, `text`, `soft`, `line` | the crops first, then the site's colors in `screens/style.json` |
-| `font` | the closest match, with system fonts after it. Fonts are named, never downloaded |
+| `font` | the name of the closest match, with system fonts after it |
 | `radius`, `density` (`compact`, `normal`, `roomy`) | corners and spacing |
 | `menu_position` (`side`, `top`), `menu_style` (`labels`, `icons`) | where the menu sits, and whether it is a rail of icons |
 | `chip_style` (`outline`, `soft`, `dot`), `filter_style` (`select`, `pills`), `tab_style` (`line`, `pill`), `tile_label` (`below`, `above`) | how those parts look |

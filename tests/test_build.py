@@ -137,6 +137,8 @@ class BuildTest(unittest.TestCase):
         from platform_sketch.shots import launch
         with sync_playwright() as p:
             b = launch(p)
+            if not b:
+                self.skipTest("no browser found")
             page = b.new_page()
             page.goto((self.d / "example" / "index.html").as_uri() + "#/items")
             page.locator("input[type=search]").first.fill("zzz")
@@ -165,6 +167,8 @@ class BuildTest(unittest.TestCase):
         from platform_sketch.shots import launch
         with sync_playwright() as p:
             b = launch(p)
+            if not b:
+                self.skipTest("no browser found")
             page = b.new_page(viewport={"width": 1440, "height": 900})
             errors = []
             page.on("pageerror", lambda e: errors.append(str(e)))
