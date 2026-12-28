@@ -9,6 +9,19 @@ One company in, one clickable example out: their look, their screens, made-up da
 
 `<repo>` is the folder two levels above this file. Run every command from there. On Windows, use `py -3` for `python3`. `DIR` is the company's folder, given as a full path: `sketches/<domain>` in the folder the user is working in, unless the user names one. Keep it out of `<repo>`: an update of the plugin replaces that folder.
 
+## Before the first run
+
+Check what is here, then ask once, with AskUserQuestion, to install everything that is missing, and name each:
+
+| Needed | Check | Install |
+| --- | --- | --- |
+| Python 3.10 or later | `python3 --version` | Windows `winget install -e --id Python.Python.3.13 --accept-package-agreements --accept-source-agreements`; Mac `brew install python`; Linux the system's package manager |
+| Pillow, Playwright, yt-dlp | `python3 -m pip show pillow playwright yt-dlp` | `python3 -m pip install pillow playwright yt-dlp` |
+| Chrome, Edge or Chromium | an installed Chrome or Edge is enough | `python3 -m playwright install chromium` |
+| ffmpeg, only for videos | `ffmpeg -version` | Windows `winget install -e --id Gyan.FFmpeg`; Mac `brew install ffmpeg`; Linux the system's package manager |
+
+When pip refuses because the system manages its Python, make a venv outside `<repo>` and use its Python for every command. A new install is often not on this session's PATH: use its full path, and add ffmpeg's folder to PATH for the run. On a no to ffmpeg, go on without videos and say so. On a no to Python or Pillow, stop and say what cannot run.
+
 ## 1. Collect
 
 ```
